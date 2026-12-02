@@ -14,7 +14,7 @@ const meta: Meta<typeof NeBadgeV2> = {
     docs: {
       description: {
         component:
-          'A short label for a status or a category, such as Enabled, Expired or Admin, next to the object it describes. `dismissable` adds a button to remove it, for example to remove an active filter.'
+          'A short label for a status or a category, such as Enabled, Expired or Admin, next to the object it describes, or a count next to a label, such as the rows of a tab or the options selected in a filter (size `xs`). `dismissable` adds a button to remove it, for example to remove an active filter.'
       }
     }
   },
