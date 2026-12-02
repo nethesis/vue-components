@@ -5,8 +5,7 @@
 
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faXmark as fasXmark } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import NeButton, { type ButtonKind } from './NeButton.vue'
 import NeRoundedIcon from './NeRoundedIcon.vue'
 import NeTooltip, { type TippyComponentProps } from './NeTooltip.vue'
@@ -65,9 +64,6 @@ defineEmits(['close', 'action'])
 const timestampTippyProps: TippyComponentProps = {
   appendTo: () => document.body
 }
-
-// add fontawesome icons
-library.add(fasXmark)
 </script>
 
 <template>
@@ -90,7 +86,7 @@ library.add(fasXmark)
           @click="$emit('close')"
         >
           <span class="sr-only">{{ srCloseLabel }}</span>
-          <FontAwesomeIcon :icon="['fas', 'xmark']" class="h-5 w-5" aria-hidden="true" />
+          <FontAwesomeIcon :icon="faXmark" class="h-5 w-5" aria-hidden="true" />
         </button>
         <!-- timestamp -->
         <NeTooltip

@@ -5,7 +5,6 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ref } from 'vue'
 import { NeCombobox, NeComboboxOption, NeTooltip } from '../src/main'
 import { faStar, faBell, faEarthAmericas } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
 
 const meta = {
   title: 'Components/NeCombobox',
@@ -206,10 +205,6 @@ export const OptionsWithDescription: Story = {
   }
 }
 
-library.add(faStar)
-library.add(faBell)
-library.add(faEarthAmericas)
-
 export const OptionsWithIcon: Story = {
   render: (args) => ({
     components: { NeCombobox },
@@ -227,7 +222,6 @@ export const OptionsWithIcon: Story = {
     ]
   }
 }
-
 
 // Inline SVG logos, so the story needs no external asset
 const logo = (color: string) =>
