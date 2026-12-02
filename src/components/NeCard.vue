@@ -8,7 +8,9 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import NeSkeleton from './NeSkeleton.vue'
 import NeInlineNotification from './NeInlineNotification.vue'
 import NeDropdown, { type NeDropdownItem } from './NeDropdown.vue'
-import { computed, useSlots } from 'vue'
+import { computed, onMounted, useSlots, type PropType } from 'vue'
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import { warnDeprecated } from '../lib/utils'
 
 const props = defineProps({
   title: {
@@ -19,9 +21,17 @@ const props = defineProps({
     type: String,
     default: ''
   },
+  /**
+   * The icon shown at the top right, imported from its package (e.g. `faHeart` from
+   * `@fortawesome/free-solid-svg-icons`).
+   *
+   * Deprecated: an array of strings (e.g. `['fas', 'heart']`) still works, but it needs the icon
+   * registered with `library.add()` and will be removed in a future release. Not marked with the
+   * deprecated tag, which would mark the whole prop.
+   */
   icon: {
-    type: Array<string>,
-    default: () => []
+    type: [Object, Array] as PropType<IconDefinition | string[]>,
+    default: undefined
   },
   loading: {
     type: Boolean
@@ -52,10 +62,22 @@ const props = defineProps({
 
 const slots = useSlots()
 
+// an empty array is "no icon", as it was the default value of the prop
+const hasIcon = computed(() => {
+  return Array.isArray(props.icon) ? props.icon.length > 0 : props.icon != null
+})
+
 const isHeaderShown = computed(() => {
-  return (
-    props.title || slots.title || props.icon?.length || slots.topRight || props.menuItems?.length
-  )
+  return props.title || slots.title || hasIcon.value || slots.topRight || props.menuItems?.length
+})
+
+onMounted(() => {
+  if (Array.isArray(props.icon) && props.icon.length > 0) {
+    warnDeprecated(
+      'NeCard',
+      'Passing the "icon" prop as an array of strings is deprecated and will be removed in a future release. Please pass the imported icon (e.g. faHeart from @fortawesome/free-solid-svg-icons).'
+    )
+  }
 })
 </script>
 
@@ -88,7 +110,7 @@ const isHeaderShown = computed(() => {
       </div>
       <!-- icon -->
       <FontAwesomeIcon
-        v-if="icon?.length"
+        v-if="hasIcon && icon"
         :icon="icon"
         class="h-6 w-6 shrink-0 text-gray-400 dark:text-gray-600"
       />
