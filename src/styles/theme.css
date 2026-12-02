@@ -70,6 +70,71 @@
   [role='button']:not(:disabled) {
     cursor: pointer;
   }
+
+  /*
+    Scrollbars. Browsers without ::-webkit-scrollbar (Firefox) use the
+    standard properties: since Chrome 121, an element with scrollbar-width
+    or scrollbar-color ignores ::-webkit-scrollbar.
+    scrollbar-width stays auto: with thin, the overlay scrollbars of Firefox
+    on Linux shrink to a barely visible line.
+  */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--color-gray-500) var(--color-gray-200);
+    }
+
+    :where(.dark, .dark *) {
+      scrollbar-color: var(--color-gray-400) var(--color-gray-900);
+    }
+  }
+
+  /* 12px hit area, 6px visible thumb (see the transparent border below) */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* custom scrollbars take the cursor of the element: keep the arrow on them */
+  textarea {
+    cursor: auto;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background-color: var(--color-gray-200);
+  }
+
+  :where(.dark, .dark *)::-webkit-scrollbar-track,
+  :where(.dark, .dark *)::-webkit-scrollbar-corner {
+    background-color: var(--color-gray-900);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+    background-color: var(--color-gray-500);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-gray-600);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-gray-700);
+  }
+
+  :where(.dark, .dark *)::-webkit-scrollbar-thumb {
+    background-color: var(--color-gray-400);
+  }
+
+  :where(.dark, .dark *)::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-gray-300);
+  }
+
+  :where(.dark, .dark *)::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-gray-200);
+  }
 }
 
 @layer components {
