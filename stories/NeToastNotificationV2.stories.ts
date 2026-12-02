@@ -6,7 +6,6 @@ import { fn } from 'storybook/test'
 import { NeToastNotificationV2, NeRoundedIcon } from '../src/main'
 import type { NeNotificationV2 } from '../src/main'
 import { faHeart } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
 
 const meta = {
   title: 'Components/NeToastNotificationV2',
@@ -34,8 +33,6 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-
-library.add(faHeart)
 
 const notification: NeNotificationV2 = {
   id: '1',
@@ -148,7 +145,7 @@ export const FullWidth: Story = {
 const templateWithIconSlot = `<NeToastNotificationV2 v-bind="args">
   <template #icon>
     <NeRoundedIcon
-      :customIcon="['fas', 'heart']"
+      :customIcon="faHeart"
       customForegroundClasses="text-fuchsia-700 dark:text-fuchsia-50"
       customBackgroundClasses="bg-fuchsia-100 dark:bg-fuchsia-700"
     />
@@ -159,7 +156,7 @@ export const IconSlot: Story = {
   render: (args) => ({
     components: { NeToastNotificationV2, NeRoundedIcon },
     setup() {
-      return { args }
+      return { args, faHeart }
     },
     template: templateWithIconSlot
   }),

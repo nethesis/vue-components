@@ -10,7 +10,6 @@ import {
 } from '../src/main'
 import { Meta, StoryObj } from '@storybook/vue3-vite'
 import { faTable } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
 
 const items = [
   { game: 'Super Mario 64', platform: 'Nintendo 64', year: 1996 },
@@ -138,9 +137,6 @@ export const Loading: StoryObj<typeof NeTable> = {
   }
 }
 
-// add fontawesome icons
-library.add(faTable)
-
 const noItemsTemplate = `
 <NeTable v-bind="args">
     <NeTableHead>
@@ -151,7 +147,7 @@ const noItemsTemplate = `
     <NeTableBody>
       <NeTableRow>
         <NeTableCell colspan="3">
-          <NeEmptyState title="No items" :icon="['fas', 'table']" class="bg-white dark:bg-gray-950"/>
+          <NeEmptyState title="No items" :icon="faTable" class="bg-white dark:bg-gray-950"/>
         </NeTableCell>
       </NeTableRow>
     </NeTableBody>
@@ -169,7 +165,7 @@ export const NoItems: StoryObj<typeof NeTable> = {
       NeEmptyState
     },
     setup() {
-      return { args }
+      return { args, faTable }
     },
     template: noItemsTemplate
   }),

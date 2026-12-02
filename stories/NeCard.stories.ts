@@ -4,9 +4,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { NeCard, NeTooltip, NeButton } from '../src/main'
 import { faHeart } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
-
-library.add(faHeart)
 
 const meta = {
   title: 'Components/NeCard',
@@ -23,7 +20,7 @@ const meta = {
   args: {
     title: 'Card title',
     description: '',
-    icon: [],
+    icon: undefined,
     loading: false,
     skeletonLines: 4,
     errorTitle: '',
@@ -91,7 +88,7 @@ export const WithIcon: Story = {
     },
     template: defaultTemplate
   }),
-  args: { icon: ['fas', 'heart'] }
+  args: { icon: faHeart }
 }
 
 export const Loading: Story = {

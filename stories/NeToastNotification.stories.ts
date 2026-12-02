@@ -4,7 +4,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { NeToastNotification, NeNotification, NeRoundedIcon } from '../src/main'
 import { faHeart } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
 
 const meta = {
   title: 'Components/NeToastNotification [Deprecated]',
@@ -30,8 +29,6 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
-
-library.add(faHeart)
 
 const notification: NeNotification = {
   id: '1',
@@ -67,7 +64,7 @@ export const Default: Story = {
 const templateWithIconSlot = `<NeToastNotification v-bind="args">
   <template #icon>
     <NeRoundedIcon
-      :customIcon="['fas', 'heart']"
+      :customIcon="faHeart"
       customForegroundClasses="text-fuchsia-700 dark:text-fuchsia-50"
       customBackgroundClasses="bg-fuchsia-100 dark:bg-fuchsia-700"
     />
@@ -78,7 +75,7 @@ export const IconSlot: Story = {
   render: (args) => ({
     components: { NeToastNotification, NeRoundedIcon },
     setup() {
-      return { args }
+      return { args, faHeart }
     },
     template: templateWithIconSlot
   }),

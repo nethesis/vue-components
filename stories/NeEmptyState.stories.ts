@@ -5,9 +5,6 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { NeEmptyState } from '../src/main'
 import { NeButton } from '../src/main'
 import { faUsers } from '@fortawesome/free-solid-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
-
-library.add(faUsers)
 
 const meta = {
   title: 'Components/NeEmptyState',

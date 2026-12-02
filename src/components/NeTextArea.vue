@@ -6,8 +6,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { library } from '@fortawesome/fontawesome-svg-core'
-import { faCircleExclamation as fasCircleExclamation } from '@fortawesome/free-solid-svg-icons'
+import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons'
 
 const props = defineProps({
   label: {
@@ -61,9 +60,6 @@ const emit = defineEmits(['update:modelValue'])
 defineExpose({
   focus
 })
-
-// add fontawesome icons
-library.add(fasCircleExclamation)
 
 const textAreaRef = ref()
 
@@ -130,7 +126,7 @@ function focus() {
       <!-- invalid icon -->
       <div v-if="invalidMessage" class="pointer-events-none absolute inset-y-0 right-0 pt-2 pr-3">
         <FontAwesomeIcon
-          :icon="['fas', 'circle-exclamation']"
+          :icon="faCircleExclamation"
           class="h-4 w-4 text-rose-700 dark:text-rose-400"
           aria-hidden="true"
         />
