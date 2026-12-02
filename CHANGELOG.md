@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.18.0](https://github.com/nethesis/vue-components/compare/v3.17.0...v3.18.0) (2026-12-02)
+
+
+### Features
+
+* style scrollbars globally in theme ([#228](https://github.com/nethesis/vue-components/issues/228)) ([6d1717a](https://github.com/nethesis/vue-components/commit/6d1717a8197916c859efd4717a9a44de8b5979fd))
+* **tabs:** add badges, fix keyboard access ([#230](https://github.com/nethesis/vue-components/issues/230)) ([6c81d04](https://github.com/nethesis/vue-components/commit/6c81d04afca43c093b237d4b57e2e7b04341ca7c))
+* use imported icons, NeCard icon objects ([#234](https://github.com/nethesis/vue-components/issues/234)) ([dc29512](https://github.com/nethesis/vue-components/commit/dc29512f1526b32faa0865b51ddfe7f50e156964))
+
 ## [3.17.0](https://github.com/nethesis/vue-components/compare/v3.16.0...v3.17.0) (2026-11-27)
 
 
