@@ -111,7 +111,7 @@ const emit = defineEmits(['selectTab'])
               currentTab === tab.name
                 ? 'border-primary-600 text-primary-700 dark:border-primary-400 dark:text-primary-500'
                 : 'border-transparent text-gray-600 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-100',
-              'focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300 inline-flex cursor-pointer items-center gap-2 border-b-2 px-1 py-4 text-sm font-medium whitespace-nowrap focus:outline-hidden focus-visible:ring-2'
+              'focus-visible:ring-primary-500 dark:focus-visible:ring-primary-300 inline-flex cursor-pointer items-center gap-2 rounded-t-md border-b-2 px-1 py-4 text-sm font-medium whitespace-nowrap focus:outline-hidden focus-visible:ring-2'
             ]"
             :aria-current="currentTab === tab.name ? 'page' : undefined"
             @click="selectTab(tab.name)"
