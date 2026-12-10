@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.19.0](https://github.com/nethesis/vue-components/compare/v3.18.0...v3.19.0) (2026-12-10)
+
+
+### Features
+
+* add NeSplitButton ([#237](https://github.com/nethesis/vue-components/issues/237)) ([34f649a](https://github.com/nethesis/vue-components/commit/34f649a5f7b0312b1377853b41dbf805168c7b56))
+
 ## [3.18.0](https://github.com/nethesis/vue-components/compare/v3.17.0...v3.18.0) (2026-12-02)
 
 
