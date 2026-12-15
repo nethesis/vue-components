@@ -77,14 +77,26 @@
     or scrollbar-color ignores ::-webkit-scrollbar.
     scrollbar-width stays auto: with thin, the overlay scrollbars of Firefox
     on Linux shrink to a barely visible line.
+    The track is transparent, so that it never differs from the surface
+    under it, except for the page scrollbar: it has the color of the top bar
+    (Elevation L0), next to it. Chromium takes the page scrollbar from body,
+    other browsers from html.
   */
   @supports not selector(::-webkit-scrollbar) {
     * {
-      scrollbar-color: var(--color-gray-500) var(--color-gray-200);
+      scrollbar-color: var(--color-gray-500) transparent;
     }
 
     :where(.dark, .dark *) {
-      scrollbar-color: var(--color-gray-400) var(--color-gray-900);
+      scrollbar-color: var(--color-gray-400) transparent;
+    }
+
+    :where(html) {
+      scrollbar-color: var(--color-gray-500) var(--color-white);
+    }
+
+    :where(html.dark) {
+      scrollbar-color: var(--color-gray-400) var(--color-gray-950);
     }
   }
 
@@ -101,12 +113,17 @@
 
   ::-webkit-scrollbar-track,
   ::-webkit-scrollbar-corner {
-    background-color: var(--color-gray-200);
+    background-color: transparent;
   }
 
-  :where(.dark, .dark *)::-webkit-scrollbar-track,
-  :where(.dark, .dark *)::-webkit-scrollbar-corner {
-    background-color: var(--color-gray-900);
+  :where(html, body)::-webkit-scrollbar-track,
+  :where(html, body)::-webkit-scrollbar-corner {
+    background-color: var(--color-white);
+  }
+
+  :where(.dark, .dark *):where(html, body)::-webkit-scrollbar-track,
+  :where(.dark, .dark *):where(html, body)::-webkit-scrollbar-corner {
+    background-color: var(--color-gray-950);
   }
 
   ::-webkit-scrollbar-thumb {
