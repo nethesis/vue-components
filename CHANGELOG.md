@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.19.1](https://github.com/nethesis/vue-components/compare/v3.19.0...v3.19.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **table:** left-align wrapped sortable headers ([#241](https://github.com/nethesis/vue-components/issues/241)) ([cb0b6ac](https://github.com/nethesis/vue-components/commit/cb0b6acfd8eff525b53621a80a79fd51c82f0523))
+* **theme:** transparent scrollbar track ([#239](https://github.com/nethesis/vue-components/issues/239)) ([6d690a7](https://github.com/nethesis/vue-components/commit/6d690a7553257b8514435e9bc6156be331c86539))
+
 ## [3.19.0](https://github.com/nethesis/vue-components/compare/v3.18.0...v3.19.0) (2026-12-10)
 
 
