@@ -58,21 +58,21 @@ const sort = () => {
     <button
       v-if="sortable"
       type="button"
-      class="group flex cursor-pointer items-center gap-2"
+      class="group flex cursor-pointer items-center gap-2 text-left"
       @click="sort"
     >
       <slot></slot>
       <template v-if="props.columnKey === sortKey">
         <FontAwesomeIcon
           :icon="sortDescending ? faSortDown : faSortUp"
-          class="h-4 w-4 text-gray-600 group-hover:text-gray-900 dark:text-gray-300 dark:group-hover:text-gray-50"
+          class="h-4 w-4 shrink-0 text-gray-600 group-hover:text-gray-900 dark:text-gray-300 dark:group-hover:text-gray-50"
           aria-hidden="true"
         />
       </template>
       <FontAwesomeIcon
         v-else
         :icon="faSort"
-        class="h-4 w-4 text-gray-600 group-hover:text-gray-900 dark:text-gray-300 dark:group-hover:text-gray-50"
+        class="h-4 w-4 shrink-0 text-gray-600 group-hover:text-gray-900 dark:text-gray-300 dark:group-hover:text-gray-50"
         aria-hidden="true"
       />
     </button>
