@@ -69,7 +69,9 @@ function property(node, path) {
     if (node?.type !== 'ObjectExpression') return undefined
     node = node.properties.find((item) => (item.key?.name ?? item.key?.value) === key)?.value
   }
+  // Babel AST (StringLiteral) up to Storybook 10, ESTree AST (Literal) from Storybook 11
   if (node?.type === 'StringLiteral') return node.value
+  if (node?.type === 'Literal' && typeof node.value === 'string') return node.value
   if (node?.type === 'TemplateLiteral' && !node.expressions.length) {
     return node.quasis[0].value.cooked
   }
