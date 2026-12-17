@@ -79,7 +79,8 @@ function property(node, path) {
 }
 
 function readMeta(path) {
-  const csf = loadCsf(read(path), { fileName: path, makeTitle: (title) => title }).parse()
+  // a file without title gets one from its path: the check of the title below reports it
+  const csf = loadCsf(read(path), { fileName: path, makeTitle: (title) => title ?? path }).parse()
   // _metaAnnotations is not a public API: fail clearly if an update of Storybook changes it
   if (typeof csf._metaAnnotations !== 'object' || csf._metaAnnotations === null) {
     throw new Error('storybook/internal/csf-tools changed: update scripts/components-json.mjs')
@@ -133,7 +134,9 @@ for (const { path, title, docs, stories } of files.values()) {
       stories
     })
   } else {
-    errors.push(`${path}: the title must start with Components/ or Patterns/`)
+    errors.push(
+      `${path}: the title must start with Components/ or Patterns/; without a title, Storybook takes it from the file name`
+    )
   }
 }
 
