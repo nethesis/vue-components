@@ -32,5 +32,9 @@ coverage
 # Output of 'npm pack'
 *.tgz
 
+# Agent skills, restored from skills-lock.json by npx skills install
+.agents/skills/
+.claude/skills/
+
 # TypeScript incremental build info
 *.tsbuildinfo

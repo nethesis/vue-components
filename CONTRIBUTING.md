@@ -44,6 +44,14 @@ npm ci
 
 `npm ci` installs exactly the versions recorded in `package-lock.json`. Use `npm install` only to add or update a dependency.
 
+Restore the agent skills of Storybook, recorded in `skills-lock.json`, for coding agents such as Claude Code:
+
+```bash
+npx skills install
+```
+
+The skills land in `.agents/skills/` and `.claude/skills/`, which Git ignores. The Storybook upgrade updates `skills-lock.json`.
+
 Start Storybook:
 
 ```bash

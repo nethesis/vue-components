@@ -6,6 +6,7 @@
 
 ```bash
 npm ci                   # Node.js version from .nvmrc
+npx skills install       # agent skills from skills-lock.json, into .agents/skills and .claude/skills
 npm run storybook        # Storybook on :6006
 npm run playground       # quick test app, see playground/App.vue (local only, never commit it)
 npm run lint             # ESLint
