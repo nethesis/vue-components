@@ -10,6 +10,9 @@ import type { NePasswordRequirementLabels } from '../src/main'
 
 const meta = {
   title: 'Patterns/New password form',
+  // Keep the pattern out of the docs list of the Storybook agent tools,
+  // which would list it as a second entry of its component
+  tags: ['!manifest'],
   component: NePasswordRequirements,
   parameters: {
     docs: {

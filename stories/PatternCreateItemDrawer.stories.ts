@@ -76,6 +76,9 @@ const contact = { name: 'Jane Doe', phoneNumber: '+39 0123 456789', company: 'Ac
 
 const meta = {
   title: 'Patterns/Create item drawer',
+  // Keep the pattern out of the docs list of the Storybook agent tools,
+  // which would list it as a second entry of its component
+  tags: ['!manifest'],
   component: NeSideDrawer,
   parameters: {
     docs: {

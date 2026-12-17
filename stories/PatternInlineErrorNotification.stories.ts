@@ -6,6 +6,9 @@ import { NeInlineNotification } from '../src/main'
 
 const meta = {
   title: 'Patterns/Inline error notification',
+  // Keep the pattern out of the docs list of the Storybook agent tools,
+  // which would list it as a second entry of its component
+  tags: ['!manifest'],
   component: NeInlineNotification,
   parameters: {
     docs: {
