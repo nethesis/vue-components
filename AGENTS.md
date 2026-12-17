@@ -58,3 +58,16 @@ New files start with the license header used by the others (`Copyright (C) <year
 Conventional Commits: release-please builds the changelog and the version from them, so `feat` and `fix` are for changes the products see, and `!` or `BREAKING CHANGE` for incompatible ones.
 
 Never commit the playground: scenarios added to `playground/` and changes to `playground/App.vue` are for local testing. Say in the pull request what you tested there.
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->
