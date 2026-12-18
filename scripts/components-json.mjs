@@ -69,7 +69,9 @@ function property(node, path) {
     if (node?.type !== 'ObjectExpression') return undefined
     node = node.properties.find((item) => (item.key?.name ?? item.key?.value) === key)?.value
   }
+  // Babel AST (StringLiteral) up to Storybook 10, ESTree AST (Literal) from Storybook 11
   if (node?.type === 'StringLiteral') return node.value
+  if (node?.type === 'Literal' && typeof node.value === 'string') return node.value
   if (node?.type === 'TemplateLiteral' && !node.expressions.length) {
     return node.quasis[0].value.cooked
   }
@@ -77,7 +79,8 @@ function property(node, path) {
 }
 
 function readMeta(path) {
-  const csf = loadCsf(read(path), { fileName: path, makeTitle: (title) => title }).parse()
+  // a file without title gets one from its path: the check of the title below reports it
+  const csf = loadCsf(read(path), { fileName: path, makeTitle: (title) => title ?? path }).parse()
   // _metaAnnotations is not a public API: fail clearly if an update of Storybook changes it
   if (typeof csf._metaAnnotations !== 'object' || csf._metaAnnotations === null) {
     throw new Error('storybook/internal/csf-tools changed: update scripts/components-json.mjs')
@@ -131,7 +134,9 @@ for (const { path, title, docs, stories } of files.values()) {
       stories
     })
   } else {
-    errors.push(`${path}: the title must start with Components/ or Patterns/`)
+    errors.push(
+      `${path}: the title must start with Components/ or Patterns/; without a title, Storybook takes it from the file name`
+    )
   }
 }
 

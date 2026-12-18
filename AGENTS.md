@@ -6,6 +6,7 @@
 
 ```bash
 npm ci                   # Node.js version from .nvmrc
+npx skills install       # agent skills from skills-lock.json, into .agents/skills and .claude/skills
 npm run storybook        # Storybook on :6006
 npm run playground       # quick test app, see playground/App.vue (local only, never commit it)
 npm run lint             # ESLint
@@ -40,7 +41,7 @@ The components follow the Nebula Design System (https://nethesis.github.io/nebul
 
 1. **No hard-coded text.** The library has no i18n: every text the user sees or hears, aria labels included, is a prop, so each product passes its translation. Give it an English default or make it required.
 2. **Export it** from `src/main.ts`, with its public types.
-3. **Write its stories** in `stories/Ne<Name>.stories.ts`: title `Components/Ne<Name>`, `tags: ['autodocs']` (except for components that cover the page, such as `NeModal`), a story for each main variant, and the description in `parameters.docs.description.component` (see "Stories" in CONTRIBUTING.md). The description says what the component is for and which component to use in the cases it does not cover, and links the section of the writing guidelines for its texts, if there is one: agents read it in `components.json` to choose a component, so update it when the component changes.
+3. **Write its stories** in `stories/Ne<Name>.stories.ts`: title `Components/Ne<Name>`, `tags: ['autodocs']` (except for components that cover the page, such as `NeModal`), a story for each main variant, and the description in `parameters.docs.description.component` (see "Stories" in CONTRIBUTING.md). The description says what the component is for and which component to use in the cases it does not cover, and links the section of the writing guidelines for its texts, if there is one: agents read it in `components.json` to choose a component, so update it when the component changes. These rules win over the `/write-stories` skill where they differ: it leaves `title` out of a new stories file, while this repository requires it.
 4. **Do not break the products.** Add props instead of renaming or removing them. When a component needs incompatible changes, create a new version (`Ne<Name>V2`) and deprecate the old one:
    - add ` [Deprecated]` to the title of its stories;
    - start its description with `Deprecated: use Ne<Name>V2`, and say how to switch: the props, slots, events and types that change;
@@ -58,3 +59,16 @@ New files start with the license header used by the others (`Copyright (C) <year
 Conventional Commits: release-please builds the changelog and the version from them, so `feat` and `fix` are for changes the products see, and `!` or `BREAKING CHANGE` for incompatible ones.
 
 Never commit the playground: scenarios added to `playground/` and changes to `playground/App.vue` are for local testing. Say in the pull request what you tested there.
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->

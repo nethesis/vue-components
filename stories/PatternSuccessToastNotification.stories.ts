@@ -18,6 +18,9 @@ const baseNotification: NeNotificationV2 = {
 
 const meta = {
   title: 'Patterns/Success toast notification',
+  // Keep the pattern out of the docs list of the Storybook agent tools,
+  // which would list it as a second entry of its component
+  tags: ['!manifest'],
   component: NeToastNotificationV2,
   parameters: {
     docs: {

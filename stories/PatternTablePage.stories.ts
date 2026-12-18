@@ -162,6 +162,9 @@ const itLabels: Labels = {
 
 const meta = {
   title: 'Patterns/Table page',
+  // Keep the pattern out of the docs list of the Storybook agent tools,
+  // which would list it as a second entry of its component
+  tags: ['!manifest'],
   component: NeTable,
   parameters: {
     docs: {

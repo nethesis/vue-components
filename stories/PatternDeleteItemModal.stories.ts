@@ -9,6 +9,9 @@ import { NeModal, NeTextInput } from '../src/main'
 
 const meta = {
   title: 'Patterns/Delete item modal',
+  // Keep the pattern out of the docs list of the Storybook agent tools,
+  // which would list it as a second entry of its component
+  tags: ['!manifest'],
   component: NeModal,
   parameters: {
     docs: {
