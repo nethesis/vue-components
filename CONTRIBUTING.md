@@ -156,6 +156,23 @@ The description says what the component is for, and which component to use inste
 
 The build of the Storybook fails if a description is missing, if a deprecated component does not name an existing replacement, or if a component exported by `src/main.ts` has no stories.
 
+## Testing the stories
+
+Every story is also a test: Vitest renders it in a headless Chromium, runs its `play` function, if it has one, and checks its accessibility with axe. Run them all with:
+
+```bash
+npm run test-stories             # every story
+npm run test-stories -- NeButton # the story files whose path contains NeButton
+```
+
+Install the browser with `npx playwright install --only-shell chromium` the first time and after every update of the `playwright` package: each version needs its own browser build, and the tests fail with `Executable doesn't exist` until it is installed. If `npm run storybook` is running, the command uses that server instead. It prints a report: the failing stories with their errors, then the accessibility violations of each story. It exits with an error when a story throws while it renders, when a `play` function fails, or when a story has an accessibility violation.
+
+Accessibility is checked in the light theme only. The stories that still have known violations set `a11y: { test: 'todo' }` in their `parameters`: their violations are reported as warnings and do not fail the run. The mark covers every axe rule of the story, not only its known violations: a new violation in that story is a warning too. When you fix the violations of a component, remove that line from its stories. Never add it to a new story: fix the violations instead.
+
+The CI runs the same command on every pull request, and `scripts/test-stories-summary.mjs` writes the report, without the list of passing stories, to the summary of the "Test stories" job. In the Storybook UI, the testing widget at the bottom of the sidebar runs the same tests, but checks accessibility only when you tick Accessibility in it. The Accessibility panel lists the violations of the open story. The widget saves its choices, and `npm run test-stories` reads them too: with Coverage ticked, it also measures the coverage of the tests, with `@vitest/coverage-v8`.
+
+The test setup is in `vitest.config.ts`, apart from `vite.config.ts`, so the library build does not load it.
+
 ## Publishing the library
 
 Releases are automated by [release-please](https://github.com/googleapis/release-please-action) in `.github/workflows/release-please.yml`: on every push to `main` it keeps a release PR up to date with

@@ -132,6 +132,7 @@ export const WithPaginator: StoryObj<typeof NeTable> = {
 }
 
 export const Loading: StoryObj<typeof NeTable> = {
+  parameters: { a11y: { test: 'todo' } },
   args: {
     loading: true
   }

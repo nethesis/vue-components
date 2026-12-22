@@ -57,6 +57,7 @@ export const Default: Story = {
 }
 
 export const Optional: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeListbox },
     setup() {
@@ -106,6 +107,7 @@ export const Disabled: Story = {
 }
 
 export const Multiple: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeListbox },
     setup() {
@@ -146,6 +148,7 @@ export const OptionsWithDescription: Story = {
 }
 
 export const NoOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeListbox },
     setup() {
@@ -166,6 +169,7 @@ const templateWithTooltip =
     </NeListbox>'
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeListbox, NeTooltip },
     setup() {

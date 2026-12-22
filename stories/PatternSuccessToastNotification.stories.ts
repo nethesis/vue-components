@@ -49,6 +49,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const ItemCreated: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Item created',
   args: {
     notification: {
@@ -60,6 +61,7 @@ export const ItemCreated: Story = {
 }
 
 export const ItemUpdated: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Item updated',
   args: {
     notification: {
@@ -71,6 +73,7 @@ export const ItemUpdated: Story = {
 }
 
 export const ItemDeleted: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Item deleted',
   args: {
     notification: {
@@ -82,6 +85,7 @@ export const ItemDeleted: Story = {
 }
 
 export const ItemCreatedItalian: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Item created (Italian)',
   args: {
     srCloseLabel: 'Chiudi',
@@ -94,6 +98,7 @@ export const ItemCreatedItalian: Story = {
 }
 
 export const ItemUpdatedItalian: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Item updated (Italian)',
   args: {
     srCloseLabel: 'Chiudi',
@@ -106,6 +111,7 @@ export const ItemUpdatedItalian: Story = {
 }
 
 export const ItemDeletedItalian: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Item deleted (Italian)',
   args: {
     srCloseLabel: 'Chiudi',

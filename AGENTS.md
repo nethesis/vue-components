@@ -13,6 +13,7 @@ npm run lint             # ESLint
 npm run format           # Prettier check of src/ (format-fix to fix)
 npm run build            # type declarations + library bundle in dist/
 npm run build-storybook  # Storybook, then components.json; fails on a missing description
+npm run test-stories     # every story as a test, with accessibility checks
 ```
 
 ## Layout
@@ -25,7 +26,7 @@ npm run build-storybook  # Storybook, then components.json; fails on a missing d
 | `src/main.ts`          | The public API: every component, type and function is exported here                                 |
 | `src/styles/theme.css` | The theme the products import: a change here reaches every product                                  |
 | `stories/`             | One stories file per component (`Ne<Name>.stories.ts`) and per pattern (`Pattern<Name>.stories.ts`) |
-| `scripts/`             | `components-json.mjs`, run after `build-storybook`                                                  |
+| `scripts/`             | `components-json.mjs`, run after `build-storybook`; `test-stories-summary.mjs`, run by the CI       |
 
 ## Design rules
 
@@ -50,7 +51,7 @@ The components follow the Nebula Design System (https://nethesis.github.io/nebul
 
    To deprecate a single prop, add `@deprecated` to the JSDoc of the prop and call `warnDeprecated()` when the prop is used, as `NeCombobox` does for `multiple`.
 
-5. **Check** with `npm run lint`, `npm run format`, `npm run build` and `npm run build-storybook`, then look at the stories in the light and the dark theme.
+5. **Check** with `npm run lint`, `npm run format`, `npm run build`, `npm run build-storybook` and `npm run test-stories`, then look at the stories in the light and the dark theme. A new story passes the accessibility checks without `a11y: { test: 'todo' }`; when you fix the violations of a component, remove that line from its stories.
 
 New files start with the license header used by the others (`Copyright (C) <year> Nethesis S.r.l.`, `SPDX-License-Identifier: GPL-3.0-or-later`).
 
@@ -69,6 +70,11 @@ For every change to how the UI looks (you create, change, or delete a component,
 
 1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
 2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
-3. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->

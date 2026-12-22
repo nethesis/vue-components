@@ -81,6 +81,7 @@ type Story = StoryObj<typeof meta>
 const template = '<NeDropdownFilterV2 v-bind="args" />'
 
 export const CheckboxOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -92,6 +93,7 @@ export const CheckboxOptions: Story = {
 }
 
 export const RadioOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -105,6 +107,7 @@ export const RadioOptions: Story = {
 }
 
 export const RadioWithSelectionShown: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -119,6 +122,7 @@ export const RadioWithSelectionShown: Story = {
 }
 
 export const OptionsWithDescription: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -172,6 +176,7 @@ export const OptionsWithDescription: Story = {
 }
 
 export const NoClearFilter: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -190,6 +195,7 @@ const alignToRightTemplate = `<div class="flex justify-end w-72">
 </div>`
 
 export const AlignToRight: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -233,6 +239,7 @@ export const ButtonSlot: Story = {
 }
 
 export const NoOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -246,6 +253,7 @@ export const NoOptions: Story = {
 }
 
 export const ShowOptionsFilter: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -265,6 +273,7 @@ for (let i = 0; i < 150; i++) {
 }
 
 export const GroupedOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -297,6 +306,7 @@ export const GroupedOptions: Story = {
 }
 
 export const ManyOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -316,6 +326,7 @@ interface WikipediaSearchResult {
 }
 
 export const ExternalFilter: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -360,6 +371,7 @@ export const ExternalFilter: Story = {
 }
 
 export const LoadingOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -375,6 +387,7 @@ export const LoadingOptions: Story = {
 }
 
 export const CustomAction: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {
@@ -406,6 +419,7 @@ const serviceOptions: ServiceOption[] = [
 ]
 
 export const CustomTypeExtension: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdownFilterV2 },
     setup() {

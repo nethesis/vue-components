@@ -115,6 +115,7 @@ export const WithCloseButton: Story = {
 }
 
 export const WithTimestamp: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeToastNotificationV2 },
     setup() {

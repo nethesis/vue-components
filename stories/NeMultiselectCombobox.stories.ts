@@ -249,6 +249,7 @@ const templateWithTooltip =
     </NeMultiselectCombobox>'
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeMultiselectCombobox, NeTooltip },
     setup() {

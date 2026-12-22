@@ -174,6 +174,7 @@ export const Disabled: StoryObj<typeof NeRadioSelection> = {
 }
 
 export const WithTooltip: StoryObj<typeof NeRadioSelection> = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeRadioSelection, NeTooltip },
     setup() {

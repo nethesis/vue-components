@@ -101,6 +101,7 @@ export const WithImages: Story = {
 }
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeCheckboxCards, NeTooltip },
     setup() {

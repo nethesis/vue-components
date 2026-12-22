@@ -84,6 +84,7 @@ const templateDisableSelectOnLabel =
   '<NeCheckbox v-bind="args">I agree to the <a class="underline cursor-pointer text-primary-700 dark:text-primary-500">Terms and conditions</a></NeCheckbox>'
 
 export const DisableSelectOnLabel: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeCheckbox },
     setup() {
@@ -104,6 +105,7 @@ const templateWithTooltip =
     </NeCheckbox>'
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeCheckbox, NeTooltip },
     setup() {

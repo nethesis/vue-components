@@ -151,6 +151,7 @@ const templateIconOnly = `<div>
 </div>`
 
 export const IconOnly: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeButton, FontAwesomeIcon },
     setup() {

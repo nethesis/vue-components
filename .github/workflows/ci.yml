@@ -56,3 +56,23 @@ jobs:
         with:
           name: storybook
           path: storybook-static
+  test-stories:
+    name: Test stories
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps --only-shell chromium
+      # scripts/test-stories-summary.mjs turns the report into the job summary
+      - name: Test stories
+        shell: bash
+        run: |
+          status=0
+          npm run --silent test-stories > "$RUNNER_TEMP/report.md" || status=$?
+          node scripts/test-stories-summary.mjs $([ $status -ne 0 ] && echo --failed) \
+            < "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $status

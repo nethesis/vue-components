@@ -146,6 +146,7 @@ export const Icons: StoryObj<typeof NeBadge> = {
 }
 
 export const IconClickable: StoryObj<typeof NeBadge> = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeBadge },
     setup() {

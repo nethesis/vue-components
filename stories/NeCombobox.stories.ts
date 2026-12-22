@@ -269,6 +269,7 @@ const templateWithTooltip =
     </NeCombobox>'
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeCombobox, NeTooltip },
     setup() {

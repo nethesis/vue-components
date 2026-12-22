@@ -67,6 +67,7 @@ const templateWithTooltip = `<NeToggle v-bind="args">
 </NeToggle>`
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeToggle, NeTooltip },
     setup() {
@@ -97,6 +98,7 @@ const templateWithTopTooltip = `<NeToggle v-bind="args">
 </NeToggle>`
 
 export const WithTopLabelAndTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeToggle, NeTooltip },
     setup() {

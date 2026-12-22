@@ -107,6 +107,7 @@ const templateWithTooltip =
     </NeTextArea>'
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeTextArea, NeTooltip },
     setup() {

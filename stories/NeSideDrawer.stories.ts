@@ -40,6 +40,7 @@ export const Default: Story = {
 }
 
 export const NoTitle: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeSideDrawer },
     setup() {
