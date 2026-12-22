@@ -67,24 +67,40 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps --only-shell chromium
       # The report goes to the job summary without the passing stories and the
-      # advice written for coding agents, with the colors stripped, "<" escaped
-      # so the HTML of the elements shows, and the violations folded.
+      # advice written for coding agents, with the colors stripped. The errors
+      # of each failing story go in a code block, to keep their lines. Outside
+      # it, "<" is escaped so the HTML of the elements shows, the lines of the
+      # violation messages end with a line break, and the violations are folded.
       - name: Test stories
         shell: bash
         run: |
           status=0
           npm run --silent test-stories > "$RUNNER_TEMP/report.md" || status=$?
           sed -E 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/report.md" | awk '
+            function close_block() { if (block) { print "```\n"; block = 0 } }
+            /^##+ / { close_block() }
             /^## / {
               if (folded) { print "\n</details>\n"; folded = 0 }
               skip = /^## Passing Stories/
+              failing = /^## Failing Stories/
             }
             skip || /^Accessibility violations: fix only/ { next }
-            { gsub(/</, "\\&lt;"); print }
+            block && /^$/ { blanks++; next }
+            block {
+              if (started) while (blanks-- > 0) print ""
+              blanks = 0; started = 1; print; next
+            }
+            {
+              line = $0
+              gsub(/</, "\\&lt;", line)
+              if (folded && line ~ /^(- |  )[^ ]/) line = line "  "
+              print line
+            }
+            failing && /^### / { print "\n```text"; block = 1; started = 0; blanks = 0 }
             /^## Accessibility Violations/ {
               print "\n<details><summary>Show the violations</summary>\n"
               folded = 1
             }
-            END { if (folded) print "\n</details>" }
+            END { close_block(); if (folded) print "\n</details>" }
           ' | tee -a "$GITHUB_STEP_SUMMARY"
           exit $status
