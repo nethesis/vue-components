@@ -13,7 +13,7 @@ npm run lint             # ESLint
 npm run format           # Prettier check of src/ (format-fix to fix)
 npm run build            # type declarations + library bundle in dist/
 npm run build-storybook  # Storybook, then components.json; fails on a missing description
-npm run test-stories     # every story as a test; reports accessibility violations as warnings
+npm run test-stories     # every story as a test, with accessibility checks
 ```
 
 ## Layout
@@ -51,7 +51,7 @@ The components follow the Nebula Design System (https://nethesis.github.io/nebul
 
    To deprecate a single prop, add `@deprecated` to the JSDoc of the prop and call `warnDeprecated()` when the prop is used, as `NeCombobox` does for `multiple`.
 
-5. **Check** with `npm run lint`, `npm run format`, `npm run build` and `npm run build-storybook`, then look at the stories in the light and the dark theme.
+5. **Check** with `npm run lint`, `npm run format`, `npm run build`, `npm run build-storybook` and `npm run test-stories`, then look at the stories in the light and the dark theme. A new stories file passes the accessibility checks without `a11y: { test: 'todo' }`; when you fix the violations of a component, remove that line from its stories file.
 
 New files start with the license header used by the others (`Copyright (C) <year> Nethesis S.r.l.`, `SPDX-License-Identifier: GPL-3.0-or-later`).
 
