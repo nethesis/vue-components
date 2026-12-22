@@ -133,6 +133,21 @@ the result will be put in the `storybook-static` folder, which can be served wit
 
 After the build, npm runs `scripts/components-json.mjs` (the `postbuild-storybook` script), which writes `storybook-static/components.json`: the list of the components and the patterns, with their descriptions and links, for coding agents and other tools that cannot run the Storybook. It is published at https://nethesis.github.io/vue-components/components.json. `npm run storybook` does not serve it.
 
+## Testing the stories
+
+Every story is also a test: Vitest renders it in a headless Chromium, runs its `play` function, if it has one, and checks its accessibility with axe. Run them all with:
+
+```bash
+npm run test-stories             # every story
+npm run test-stories -- NeButton # the story files whose path contains NeButton
+```
+
+The first time, install the browser with `npx playwright install --only-shell chromium`. The command prints a report: the failing stories with their errors, then the accessibility violations of each story. A story that throws while it renders, or a `play` function that fails, makes it exit with an error. Accessibility violations are warnings: they do not fail the run.
+
+The CI runs the same command on every pull request and writes the report, without the list of passing stories, to the summary of the "Test stories" job. In the Storybook UI, the testing widget at the bottom of the sidebar runs the same tests, and the Accessibility panel lists the violations of the open story.
+
+The test setup is in `vitest.config.ts`, apart from `vite.config.ts`, so the library build does not load it.
+
 ### Stories
 
 Every component and every pattern has a stories file in `stories`, with a title that starts with `Components/` or `Patterns/`. Its meta has a description, written in `components.json` and shown on the Docs page when the stories have the `autodocs` tag:
