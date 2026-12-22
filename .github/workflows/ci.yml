@@ -67,43 +67,12 @@ jobs:
           node-version-file: '.nvmrc'
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps --only-shell chromium
-      # The report goes to the job summary without the passing stories and the
-      # advice written for coding agents, with the colors stripped. The errors
-      # of each failing story and each unhandled error go in a code block, to
-      # keep their lines. Outside it, "<" is escaped so the HTML of the elements
-      # shows, and the lines of the violation messages end with a line break.
-      # The violations are folded when they are all warnings.
+      # scripts/test-stories-summary.mjs turns the report into the job summary
       - name: Test stories
         shell: bash
         run: |
           status=0
           npm run --silent test-stories > "$RUNNER_TEMP/report.md" || status=$?
-          sed -E 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/report.md" | awk -v failed=$((status != 0)) '
-            function close_block() { if (block) { print "~~~~\n"; block = 0 } }
-            /^##+ / { close_block() }
-            /^## / {
-              if (folded) { print "\n</details>\n"; folded = 0 }
-              skip = /^## Passing Stories/
-              errors = /^## (Failing Stories|Unhandled Errors)/
-              violations = /^## Accessibility Violations/
-            }
-            skip || /^Accessibility violations: fix only/ { next }
-            block && /^$/ { blanks++; next }
-            block {
-              if (started) while (blanks-- > 0) print ""
-              blanks = 0; started = 1; print; next
-            }
-            {
-              line = $0
-              gsub(/</, "\\&lt;", line)
-              if (violations && line ~ /^(- |  )[^ ]/) line = line "  "
-              print line
-            }
-            errors && /^### / { print "\n~~~~text"; block = 1; started = 0; blanks = 0 }
-            /^## Accessibility Violations/ && !failed {
-              print "\n<details><summary>Show the violations</summary>\n"
-              folded = 1
-            }
-            END { close_block(); if (folded) print "\n</details>" }
-          ' | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/test-stories-summary.mjs $([ $status -ne 0 ] && echo --failed) \
+            < "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
           exit $status

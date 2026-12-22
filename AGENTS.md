@@ -26,7 +26,7 @@ npm run test-stories     # every story as a test, with accessibility checks
 | `src/main.ts`          | The public API: every component, type and function is exported here                                 |
 | `src/styles/theme.css` | The theme the products import: a change here reaches every product                                  |
 | `stories/`             | One stories file per component (`Ne<Name>.stories.ts`) and per pattern (`Pattern<Name>.stories.ts`) |
-| `scripts/`             | `components-json.mjs`, run after `build-storybook`                                                  |
+| `scripts/`             | `components-json.mjs`, run after `build-storybook`; `test-stories-summary.mjs`, run by the CI       |
 
 ## Design rules
 
