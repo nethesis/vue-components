@@ -66,18 +66,25 @@ jobs:
           node-version-file: '.nvmrc'
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps --only-shell chromium
-      # The report goes to the job summary without the passing stories, the
-      # links to a local Storybook and the advice written for coding agents.
+      # The report goes to the job summary without the passing stories and the
+      # advice written for coding agents, with the colors stripped, "<" escaped
+      # so the HTML of the elements shows, and the violations folded.
       - name: Test stories
         shell: bash
         run: |
           status=0
           npm run --silent test-stories > "$RUNNER_TEMP/report.md" || status=$?
-          awk '
-            /^## Passing Stories/ { skip = 1; next }
-            /^## / { skip = 0 }
-            /^[[:space:]]*\*\*Inspect\*\*:/ { next }
-            /^Accessibility violations: fix only/ { next }
-            !skip
-          ' "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          sed -E 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/report.md" | awk '
+            /^## / {
+              if (folded) { print "\n</details>\n"; folded = 0 }
+              skip = /^## Passing Stories/
+            }
+            skip || /^Accessibility violations: fix only/ { next }
+            { gsub(/</, "\\&lt;"); print }
+            /^## Accessibility Violations/ {
+              print "\n<details><summary>Show the violations</summary>\n"
+              folded = 1
+            }
+            END { if (folded) print "\n</details>" }
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
           exit $status
