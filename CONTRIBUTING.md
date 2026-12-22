@@ -133,23 +133,6 @@ the result will be put in the `storybook-static` folder, which can be served wit
 
 After the build, npm runs `scripts/components-json.mjs` (the `postbuild-storybook` script), which writes `storybook-static/components.json`: the list of the components and the patterns, with their descriptions and links, for coding agents and other tools that cannot run the Storybook. It is published at https://nethesis.github.io/vue-components/components.json. `npm run storybook` does not serve it.
 
-## Testing the stories
-
-Every story is also a test: Vitest renders it in a headless Chromium, runs its `play` function, if it has one, and checks its accessibility with axe. Run them all with:
-
-```bash
-npm run test-stories             # every story
-npm run test-stories -- NeButton # the story files whose path contains NeButton
-```
-
-The first time, install the browser with `npx playwright install --only-shell chromium`. If `npm run storybook` is running, the command uses that server instead. It prints a report: the failing stories with their errors, then the accessibility violations of each story. It exits with an error when a story throws while it renders, when a `play` function fails, or when a story has an accessibility violation.
-
-Accessibility is checked in the light theme only. The stories files that still have known violations set `a11y: { test: 'todo' }` in their `parameters`: their violations are reported as warnings and do not fail the run. When you fix the violations of a component, remove that line from its stories file. Never add it to a new stories file: fix the violations instead.
-
-The CI runs the same command on every pull request and writes the report, without the list of passing stories, to the summary of the "Test stories" job. In the Storybook UI, the testing widget at the bottom of the sidebar runs the same tests, and the Accessibility panel lists the violations of the open story.
-
-The test setup is in `vitest.config.ts`, apart from `vite.config.ts`, so the library build does not load it.
-
 ### Stories
 
 Every component and every pattern has a stories file in `stories`, with a title that starts with `Components/` or `Patterns/`. Its meta has a description, written in `components.json` and shown on the Docs page when the stories have the `autodocs` tag:
@@ -172,6 +155,23 @@ const meta = {
 The description says what the component is for, and which component to use instead in the cases it does not cover. When the writing guidelines of the [Nebula Design System](https://nethesis.github.io/nebula-design-system/?page=writing-guidelines) have a section for the texts of the component or the pattern, the description links it: `Its texts follow [Modals](https://nethesis.github.io/nebula-design-system/?page=writing-guidelines#modals) in the writing guidelines.` Leave out `autodocs` only for components that cover the page, such as `NeModal` and `NeSideDrawer`. When a component is deprecated, add ` [Deprecated]` to its title and start its description with `Deprecated: use <Name>`, the component that replaces it, then say how to switch: the props, slots, events and types that change.
 
 The build of the Storybook fails if a description is missing, if a deprecated component does not name an existing replacement, or if a component exported by `src/main.ts` has no stories.
+
+## Testing the stories
+
+Every story is also a test: Vitest renders it in a headless Chromium, runs its `play` function, if it has one, and checks its accessibility with axe. Run them all with:
+
+```bash
+npm run test-stories             # every story
+npm run test-stories -- NeButton # the story files whose path contains NeButton
+```
+
+The first time, install the browser with `npx playwright install --only-shell chromium`. If `npm run storybook` is running, the command uses that server instead. It prints a report: the failing stories with their errors, then the accessibility violations of each story. It exits with an error when a story throws while it renders, when a `play` function fails, or when a story has an accessibility violation.
+
+Accessibility is checked in the light theme only. The stories that still have known violations set `a11y: { test: 'todo' }` in their `parameters`: their violations are reported as warnings and do not fail the run. When you fix the violations of a component, remove that line from its stories. Never add it to a new story: fix the violations instead.
+
+The CI runs the same command on every pull request and writes the report, without the list of passing stories, to the summary of the "Test stories" job. In the Storybook UI, the testing widget at the bottom of the sidebar runs the same tests, and the Accessibility panel lists the violations of the open story.
+
+The test setup is in `vitest.config.ts`, apart from `vite.config.ts`, so the library build does not load it.
 
 ## Publishing the library
 

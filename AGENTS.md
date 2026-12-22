@@ -51,7 +51,7 @@ The components follow the Nebula Design System (https://nethesis.github.io/nebul
 
    To deprecate a single prop, add `@deprecated` to the JSDoc of the prop and call `warnDeprecated()` when the prop is used, as `NeCombobox` does for `multiple`.
 
-5. **Check** with `npm run lint`, `npm run format`, `npm run build`, `npm run build-storybook` and `npm run test-stories`, then look at the stories in the light and the dark theme. A new stories file passes the accessibility checks without `a11y: { test: 'todo' }`; when you fix the violations of a component, remove that line from its stories file.
+5. **Check** with `npm run lint`, `npm run format`, `npm run build`, `npm run build-storybook` and `npm run test-stories`, then look at the stories in the light and the dark theme. A new story passes the accessibility checks without `a11y: { test: 'todo' }`; when you fix the violations of a component, remove that line from its stories.
 
 New files start with the license header used by the others (`Copyright (C) <year> Nethesis S.r.l.`, `SPDX-License-Identifier: GPL-3.0-or-later`).
 
