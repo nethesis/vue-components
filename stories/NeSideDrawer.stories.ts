@@ -7,6 +7,8 @@ import { NeSideDrawer } from '../src/main'
 const meta = {
   title: 'Components/NeSideDrawer',
   parameters: {
+    // Known accessibility violations: warnings, not failures, until they are fixed
+    a11y: { test: 'todo' },
     docs: {
       description: {
         component:

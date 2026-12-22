@@ -15,6 +15,9 @@ const preview: Preview = {
     // switching themes there only takes effect after a reload.
     docs: { theme: prefersDark ? themes.dark : themes.light },
     actions: { onClick: fn() },
+    // An accessibility violation fails the story test. Stories files with
+    // known violations set 'todo' in their meta until they are fixed.
+    a11y: { test: 'error' },
     controls: {
       matchers: {
         color: /(background|color)$/i,
