@@ -56,3 +56,20 @@ jobs:
         with:
           name: storybook
           path: storybook-static
+  test-stories:
+    name: Test stories
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps --only-shell chromium
+      # Accessibility violations are warnings: they appear only in the report,
+      # written to the job summary without the list of passing stories.
+      - run: |
+          status=0
+          npm run --silent test-stories > report.md || status=$?
+          awk '/^## Passing Stories/ { skip = 1; next } /^## / { skip = 0 } !skip' report.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $status
