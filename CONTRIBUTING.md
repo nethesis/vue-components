@@ -165,7 +165,7 @@ npm run test-stories             # every story
 npm run test-stories -- NeButton # the story files whose path contains NeButton
 ```
 
-The first time, install the browser with `npx playwright install --only-shell chromium`. If `npm run storybook` is running, the command uses that server instead. It prints a report: the failing stories with their errors, then the accessibility violations of each story. It exits with an error when a story throws while it renders, when a `play` function fails, or when a story has an accessibility violation.
+Install the browser with `npx playwright install --only-shell chromium` the first time and after every update of the `playwright` package: each version needs its own browser build, and the tests fail with `Executable doesn't exist` until it is installed. If `npm run storybook` is running, the command uses that server instead. It prints a report: the failing stories with their errors, then the accessibility violations of each story. It exits with an error when a story throws while it renders, when a `play` function fails, or when a story has an accessibility violation.
 
 Accessibility is checked in the light theme only. The stories that still have known violations set `a11y: { test: 'todo' }` in their `parameters`: their violations are reported as warnings and do not fail the run. When you fix the violations of a component, remove that line from its stories. Never add it to a new story: fix the violations instead.
 
