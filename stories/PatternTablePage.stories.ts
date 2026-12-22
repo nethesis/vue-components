@@ -167,8 +167,6 @@ const meta = {
   tags: ['!manifest'],
   component: NeTable,
   parameters: {
-    // Known accessibility violations: warnings, not failures, until they are fixed
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component:
@@ -438,22 +436,26 @@ function renderTablePage(
 }
 
 export const Standard: Story = {
+  parameters: { a11y: { test: 'todo' } },
   args: { ariaLabel: 'Phonebook contacts' },
   render: renderTablePage(enLabels)
 }
 
 export const Loading: Story = {
+  parameters: { a11y: { test: 'todo' } },
   args: { ariaLabel: 'Phonebook contacts', loading: true },
   render: renderTablePage(enLabels)
 }
 
 export const NoItemsConfigured: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'No items configured',
   args: { ariaLabel: 'Phonebook contacts' },
   render: renderTablePage(enLabels, 'noItemsConfigured')
 }
 
 export const NoItemsFound: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'No items found',
   args: { ariaLabel: 'Phonebook contacts' },
   render: renderTablePage(enLabels, 'noItemsFound')
@@ -461,36 +463,42 @@ export const NoItemsFound: Story = {
 
 // A page without a title or a description: the primary action moves to the toolbar
 export const WithoutDescription: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Without description',
   args: { ariaLabel: 'Phonebook contacts' },
   render: renderTablePage(enLabels, 'table', false)
 }
 
 export const StandardItalian: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Standard (Italian)',
   args: { ariaLabel: 'Contatti della rubrica' },
   render: renderTablePage(itLabels)
 }
 
 export const LoadingItalian: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Loading (Italian)',
   args: { ariaLabel: 'Contatti della rubrica', loading: true },
   render: renderTablePage(itLabels)
 }
 
 export const NoItemsConfiguredItalian: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'No items configured (Italian)',
   args: { ariaLabel: 'Contatti della rubrica' },
   render: renderTablePage(itLabels, 'noItemsConfigured')
 }
 
 export const NoItemsFoundItalian: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'No items found (Italian)',
   args: { ariaLabel: 'Contatti della rubrica' },
   render: renderTablePage(itLabels, 'noItemsFound')
 }
 
 export const WithoutDescriptionItalian: Story = {
+  parameters: { a11y: { test: 'todo' } },
   name: 'Without description (Italian)',
   args: { ariaLabel: 'Contatti della rubrica' },
   render: renderTablePage(itLabels, 'table', false)

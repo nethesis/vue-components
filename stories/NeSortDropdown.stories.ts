@@ -10,8 +10,6 @@ const meta = {
   component: NeSortDropdown,
   tags: ['autodocs'],
   parameters: {
-    // Known accessibility violations: warnings, not failures, until they are fixed
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component:
@@ -60,6 +58,7 @@ type Story = StoryObj<typeof meta>
 const template = '<NeSortDropdown v-bind="args" />'
 
 export const Default: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeSortDropdown },
     setup() {
@@ -75,6 +74,7 @@ const alignToRightTemplate = `<div class="flex justify-end w-72">
 </div>`
 
 export const AlignToRight: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeSortDropdown },
     setup() {
@@ -118,6 +118,7 @@ export const ButtonSlot: Story = {
 }
 
 export const ManyOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeSortDropdown },
     setup() {

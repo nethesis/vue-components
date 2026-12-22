@@ -10,8 +10,6 @@ const meta = {
   component: NeTextArea,
   tags: ['autodocs'],
   parameters: {
-    // Known accessibility violations: warnings, not failures, until they are fixed
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component:
@@ -109,6 +107,7 @@ const templateWithTooltip =
     </NeTextArea>'
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeTextArea, NeTooltip },
     setup() {

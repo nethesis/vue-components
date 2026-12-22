@@ -16,8 +16,6 @@ const meta = {
   component: NeDropdown,
   tags: ['autodocs'],
   parameters: {
-    // Known accessibility violations: warnings, not failures, until they are fixed
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component:
@@ -69,6 +67,7 @@ type Story = StoryObj<typeof meta>
 const template = '<NeDropdown v-bind="args" />'
 
 export const Default: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdown },
     setup() {
@@ -82,6 +81,7 @@ export const Default: Story = {
 const alignToRightTemplate = '<NeDropdown v-bind="args" class="ml-48" />'
 
 export const AlignToRight: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdown },
     setup() {
@@ -105,6 +105,7 @@ const buttonSlotTemplate =
   </NeDropdown>'
 
 export const ButtonSlot: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdown, NeButton, FontAwesomeIcon },
     setup() {
@@ -116,6 +117,7 @@ export const ButtonSlot: Story = {
 }
 
 export const MenuClasses: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdown },
     setup() {
@@ -144,6 +146,7 @@ const menuHeaderSlotTemplate = `<NeDropdown v-bind="args">
 </NeDropdown>`
 
 export const MenuHeaderSlot: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeDropdown },
     setup() {

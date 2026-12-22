@@ -29,8 +29,6 @@ const meta = {
   component: NeTooltip,
   tags: ['autodocs'],
   parameters: {
-    // Known accessibility violations: warnings, not failures, until they are fixed
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component:
@@ -64,6 +62,7 @@ const defaultTemplate = `<div class="mt-8 ml-16">
   </div>`
 
 export const Default: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeTooltip },
     setup() {
@@ -84,6 +83,7 @@ const templateWithTrigger = `<div class="mt-8 ml-16">
   </div>`
 
 export const WithTriggerSlot: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeTooltip },
     setup() {
@@ -95,6 +95,7 @@ export const WithTriggerSlot: Story = {
 }
 
 export const ShowOnMouseEnter: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeTooltip },
     setup() {
@@ -113,6 +114,7 @@ const placementsTemplate = `<div class="flex justify-evenly mt-8">
   </div>`
 
 export const Placement: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeTooltip },
     setup() {
@@ -133,6 +135,7 @@ const containsLinkTemplate = `<div class="mt-8 ml-16">
   </div>`
 
 export const ContainsLink: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeTooltip, NeLink },
     setup() {
@@ -144,6 +147,7 @@ export const ContainsLink: Story = {
 }
 
 export const TippyProps: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeTooltip },
     setup() {

@@ -10,8 +10,6 @@ const meta = {
   component: NeCard,
   tags: ['autodocs'],
   parameters: {
-    // Known accessibility violations: warnings, not failures, until they are fixed
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component:
@@ -129,6 +127,7 @@ const templateWithTooltip =
     </NeCard>'
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeCard, NeTooltip },
     setup() {
@@ -140,6 +139,7 @@ export const WithTooltip: Story = {
 }
 
 export const WithMenu: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeCard },
     setup() {
@@ -181,6 +181,7 @@ export const WithTopRightSlot: Story = {
 }
 
 export const WithMenuAndTopRightSlot: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeCard, NeButton },
     setup() {

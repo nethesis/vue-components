@@ -11,8 +11,6 @@ const meta: Meta<typeof NeBadge> = {
   component: NeBadge,
   tags: ['autodocs'],
   parameters: {
-    // Known accessibility violations: warnings, not failures, until they are fixed
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component:
@@ -148,6 +146,7 @@ export const Icons: StoryObj<typeof NeBadge> = {
 }
 
 export const IconClickable: StoryObj<typeof NeBadge> = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeBadge },
     setup() {

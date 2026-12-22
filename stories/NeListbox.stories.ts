@@ -10,8 +10,6 @@ const meta = {
   component: NeListbox,
   tags: ['autodocs'],
   parameters: {
-    // Known accessibility violations: warnings, not failures, until they are fixed
-    a11y: { test: 'todo' },
     docs: {
       description: {
         component:
@@ -59,6 +57,7 @@ export const Default: Story = {
 }
 
 export const Optional: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeListbox },
     setup() {
@@ -108,6 +107,7 @@ export const Disabled: Story = {
 }
 
 export const Multiple: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeListbox },
     setup() {
@@ -148,6 +148,7 @@ export const OptionsWithDescription: Story = {
 }
 
 export const NoOptions: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeListbox },
     setup() {
@@ -168,6 +169,7 @@ const templateWithTooltip =
     </NeListbox>'
 
 export const WithTooltip: Story = {
+  parameters: { a11y: { test: 'todo' } },
   render: (args) => ({
     components: { NeListbox, NeTooltip },
     setup() {
